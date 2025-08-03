@@ -1,0 +1,23 @@
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+
+# 查找依赖项
+# 注意：由于我们使用的是内置的zlib-ng和minizip-ng，
+# 这里不需要查找外部依赖
+
+# 包含目标文件
+include("${CMAKE_CURRENT_LIST_DIR}/ZlibMinizipBundleTargets.cmake")
+
+# 检查所有组件是否可用
+check_required_components(ZlibMinizipBundle)
+
+# 设置变量供用户使用
+set(ZlibMinizipBundle_FOUND TRUE)
+set(ZlibMinizipBundle_VERSION @PROJECT_VERSION@)
+
+# 提供便利变量
+if(TARGET ZlibMinizipBundle::ZlibMinizipBundle)
+    set(ZlibMinizipBundle_LIBRARIES ZlibMinizipBundle::ZlibMinizipBundle)
+    get_target_property(ZlibMinizipBundle_INCLUDE_DIRS ZlibMinizipBundle::ZlibMinizipBundle INTERFACE_INCLUDE_DIRECTORIES)
+endif()
